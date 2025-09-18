@@ -1,7 +1,7 @@
 import os, re
 
 from crewai.tools import tool
-from firecrawl import Firecrawl
+from firecrawl import FirecrawlApp, ScrapeOptions
 
 
 @tool
@@ -14,12 +14,14 @@ def web_search_tool(query: str):
     Returns
         A list of search results with the website content in Markdown format.
     """
-    fc = Firecrawl(api_key=os.getenv("FIRECRAWL_API_KEY"))
+    app = FirecrawlApp(api_key=os.getenv("FIRECRAWL_API_KEY"))
 
-    response = fc.search(
+    response = app.search(
         query=query,
         limit=5,
-        scrape_options={"formats": ["markdown"]},
+        scrape_options=ScrapeOptions(
+            formats=["markdown"],
+        ),
     )
 
     if not response.success:
