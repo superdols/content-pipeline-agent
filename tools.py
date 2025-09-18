@@ -1,7 +1,7 @@
 import os, re
 
 from crewai.tools import tool
-from firecrawl import FirecrawlApp, ScrapeOptions
+from firecrawl import FirecrawlApp, V1ScrapeOptions as ScrapeOptions
 
 
 @tool
